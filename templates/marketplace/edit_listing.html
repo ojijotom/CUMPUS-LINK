@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Listing | CampusLink</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #10243a;
+            --green: #0b9b72;
+            --light-green: #e7f7f1;
+            --bg: #f5f7fa;
+            --text: #172b40;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        .navbar {
+            background: var(--navy);
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .brand span { color: #35d6a1; }
+
+        .back-link {
+            font-size: 14px;
+            color: #dce6f0;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        h1, h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin: 8px 0;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 8px 30px rgba(16,36,58,.05);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .field.full { grid-column: 1 / -1; }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        input:not([type="checkbox"]), select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: white;
+            color: var(--text);
+            font: inherit;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid var(--green);
+            outline-offset: 2px;
+        }
+
+        textarea { resize: vertical; }
+
+        .help {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .errorlist {
+            color: #b42318;
+            font-size: 13px;
+            padding-left: 18px;
+        }
+
+        .preview {
+            display: block;
+            width: 160px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 10px 0 16px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            border-top: 1px solid var(--border);
+            margin-top: 28px;
+            padding-top: 22px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 9px;
+            padding: 13px 22px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cancel {
+            background: #edf1f5;
+            color: var(--text);
+        }
+
+        .save {
+            background: var(--green);
+            color: white;
+        }
+
+        .save:hover { background: #087d5d; }
+
+        @media(max-width: 650px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .form-card { padding: 20px; }
+            .actions { flex-direction: column-reverse; }
+            h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{% url 'marketplace:home' %}" class="brand">
+        Campus<span>Link.</span>
+    </a>
+
+    <a href="{% url 'marketplace:seller_dashboard' %}"
+       class="back-link">
+        ← Dashboard
+    </a>
+</nav>
+
+<main class="container">
+
+    <div class="eyebrow">SELLER WORKSPACE</div>
+
+    <h1>Edit listing</h1>
+
+    <p class="subtitle">
+        Update the details of {{ listing.title }}.
+    </p>
+
+    <div class="form-card">
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="form-grid">
+
+                {% for field in form %}
+
+                    <div class="field {% if field.name == 'description' or field.name == 'image' %}full{% endif %}">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {% if field.name == 'image' and listing.image %}
+                            <img src="{{ listing.image.url }}"
+                                 alt="Current listing image"
+                                 class="preview">
+                        {% endif %}
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <div class="help">
+                                {{ field.help_text }}
+                            </div>
+                        {% endif %}
+
+                        {{ field.errors }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="actions">
+
+                <a href="{% url 'marketplace:seller_dashboard' %}"
+                   class="btn cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn save">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,1390 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusLink | Your Campus. Your Marketplace.</title>
+    <meta name="description" content="Discover products, services and student entrepreneurs on CampusLink.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #102b46;
+            --navy-light: #193e5c;
+            --green: #12a875;
+            --green-dark: #07845b;
+            --mint: #e5f7ef;
+            --background: #f7f9fa;
+            --white: #ffffff;
+            --muted: #748397;
+            --border: #e9eef0;
+            --shadow: 0 12px 35px rgba(16,43,70,.07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--navy);
+            background: var(--background);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: rgba(255,255,255,.96);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+        }
+
+        .nav-content {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #536477;
+        }
+
+        .nav-links a:hover,
+        .mobile-menu a:hover {
+            color: var(--green);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 19px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+        .btn-primary {
+            color: white;
+            background: var(--green);
+            box-shadow: 0 5px 15px rgba(18,168,117,.18);
+        }
+
+        .btn-primary:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--green);
+            color: var(--green-dark);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 20px;
+        }
+
+        .mobile-menu {
+            display: none;
+            padding: 15px 0 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .mobile-menu.open {
+            display: grid;
+            gap: 17px;
+        }
+
+        .mobile-menu a {
+            font-size: 14px;
+            font-weight: 700;
+            color: #536477;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 75px 0 80px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 10%, #d4f5e6 0, transparent 28%),
+                linear-gradient(120deg, #f6fbf9, #edf5f5);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green-dark);
+            background: #def5e9;
+            border: 1px solid #c9ecdb;
+            border-radius: 30px;
+            padding: 8px 14px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .7px;
+            margin-bottom: 22px;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(42px, 5vw, 65px);
+            line-height: 1.1;
+            letter-spacing: -3px;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.85;
+            max-width: 510px;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 1px solid #e5ebec;
+            border-radius: 12px;
+            padding: 7px;
+            max-width: 530px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-icon {
+            padding: 0 10px;
+            font-size: 20px;
+        }
+
+        .search-box input {
+            min-width: 0;
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 12px 5px;
+            font-size: 13px;
+        }
+
+        .search-box button {
+            white-space: nowrap;
+        }
+
+        .popular-searches {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 17px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .popular-searches a {
+            color: #536477;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 6px 11px;
+        }
+
+        .popular-searches a:hover {
+            border-color: var(--green);
+            color: var(--green-dark);
+        }
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            position: relative;
+            min-height: 440px;
+        }
+
+        .hero-photo {
+            position: absolute;
+            inset: 12px 15px 12px 35px;
+            border-radius: 25px;
+            overflow: hidden;
+            background:
+                linear-gradient(135deg, rgba(16,43,70,.15), rgba(7,132,91,.15)),
+                url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1100&q=85") center/cover;
+            box-shadow: 0 25px 60px rgba(16,43,70,.16);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(10,32,49,.7));
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 28px;
+            left: 27px;
+            right: 27px;
+            color: white;
+        }
+
+        .photo-caption span {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .photo-caption h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+            margin-top: 7px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 15px 17px;
+            border-radius: 13px;
+            box-shadow: 0 15px 40px rgba(16,43,70,.14);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .floating-card strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .floating-card small {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .floating-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--mint);
+            font-size: 20px;
+        }
+
+        .float-top {
+            top: 0;
+            left: 0;
+        }
+
+        .float-bottom {
+            bottom: 28px;
+            right: -8px;
+        }
+
+        /* TRUST STRIP */
+
+        .trust-strip {
+            background: white;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 23px 0;
+        }
+
+        .trust-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #536477;
+        }
+
+        .trust-item span {
+            font-size: 20px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            padding: 78px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .section-kicker {
+            color: var(--green-dark);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 29px;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .view-link {
+            color: var(--green-dark);
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* CATEGORIES */
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .category {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 24px 21px;
+            transition: .25s ease;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+            border-color: #bce9d4;
+            box-shadow: var(--shadow);
+        }
+
+        .category-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: var(--mint);
+            font-size: 24px;
+            margin-bottom: 18px;
+        }
+
+        .category h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .category p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .category-arrow {
+            display: block;
+            color: var(--green);
+            font-size: 18px;
+            margin-top: 17px;
+        }
+
+        /* FEATURED LISTINGS */
+
+        .featured {
+            background: white;
+        }
+
+        .listings {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .listing {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: .25s ease;
+        }
+
+        .listing:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .listing-image {
+            height: 215px;
+            position: relative;
+            overflow: hidden;
+            background: #eaf0f0;
+        }
+
+        .listing-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s;
+        }
+
+        .listing:hover .listing-image img {
+            transform: scale(1.05);
+        }
+
+        .image-placeholder {
+            height: 100%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #e5f7ef, #e7f4ff);
+            color: var(--green-dark);
+            font-size: 48px;
+        }
+
+        .listing-badge {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            background: white;
+            border-radius: 20px;
+            padding: 6px 10px;
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--green-dark);
+        }
+
+        .listing-info {
+            padding: 19px;
+        }
+
+        .listing-category {
+            color: var(--green-dark);
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+        }
+
+        .listing h3 {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
+        .listing-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            min-height: 38px;
+        }
+
+        .listing-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 17px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .listing-bottom strong {
+            font-size: 14px;
+        }
+
+        .listing-bottom span {
+            color: var(--muted);
+            font-size: 11px;
+            text-align: right;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 55px 20px;
+            background: var(--background);
+            border-radius: 16px;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        /* HOW IT WORKS */
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            padding: 27px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .step-number {
+            display: grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            background: var(--mint);
+            color: var(--green-dark);
+            border-radius: 12px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .step h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* VENDOR CTA */
+
+        .vendor-section {
+            padding: 30px 0 80px;
+        }
+
+        .vendor-box {
+            position: relative;
+            overflow: hidden;
+            border-radius: 23px;
+            padding: 55px;
+            color: white;
+            background: linear-gradient(110deg, #102b46, #087f60);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .vendor-box::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 50px solid rgba(255,255,255,.06);
+            right: 22%;
+            top: -170px;
+        }
+
+        .vendor-copy {
+            position: relative;
+            z-index: 1;
+        }
+
+        .vendor-box h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 30px;
+            margin-bottom: 13px;
+        }
+
+        .vendor-box p {
+            color: #d3e5e4;
+            line-height: 1.8;
+            font-size: 13px;
+            max-width: 560px;
+        }
+
+        .vendor-box .btn {
+            position: relative;
+            z-index: 1;
+            background: white;
+            color: var(--navy);
+            white-space: nowrap;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0c2034;
+            color: white;
+            padding: 55px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 45px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            color: #a9bac8;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 330px;
+            margin-top: 15px;
+        }
+
+        .footer-column h4 {
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #a9bac8;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid #ffffff20;
+            padding-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            color: #91a5b7;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            .hero-visual {
+                min-height: 370px;
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .listings {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .nav-content {
+                min-height: 68px;
+                gap: 10px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-actions .btn-outline {
+                display: none;
+            }
+
+            .nav-actions .btn {
+                padding: 10px 12px;
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 55px 0 60px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+                letter-spacing: -2px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .hero-visual {
+                min-height: 310px;
+            }
+
+            .hero-photo {
+                inset: 10px;
+            }
+
+            .float-bottom {
+                right: 0;
+                bottom: 10px;
+            }
+
+            .trust-content {
+                justify-content: flex-start;
+            }
+
+            .trust-item {
+                width: calc(50% - 12px);
+                font-size: 10px;
+            }
+
+            .section {
+                padding: 58px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 24px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+            }
+
+            .categories,
+            .listings,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .listing-image {
+                height: 230px;
+            }
+
+            .vendor-box {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 35px 25px;
+            }
+
+            .vendor-box h2 {
+                font-size: 25px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .search-box button {
+                padding: 11px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+
+        <a href="{% url 'marketplace:home' %}" class="logo">
+            Campus<span>Link.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="{% url 'marketplace:home' %}">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#featured">Marketplace</a>
+            <a href="#how-it-works">How it works</a>
+        </nav>
+
+        <div class="nav-actions">
+            {% if user.is_authenticated %}
+                <a href="#" class="btn btn-outline">
+                    {{ user.username }}
+                </a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline">
+                    Sign in
+                </a>
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary">
+                    Get started →
+                </a>
+            {% endif %}
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu">
+                ☰
+            </button>
+        </div>
+    </div>
+
+    <div class="container mobile-menu" id="mobileMenu">
+        <a href="{% url 'marketplace:home' %}">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#featured">Marketplace</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#vendors">Become a vendor</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'accounts:login' %}">Account</a>
+        {% else %}
+            <a href="{% url 'accounts:login' %}">Sign in</a>
+            <a href="{% url 'accounts:register' %}">Create account</a>
+        {% endif %}
+    </div>
+</header>
+
+
+<main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+        <div class="container hero-grid">
+
+            <div>
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    YOUR CAMPUS. YOUR MARKETPLACE.
+                </div>
+
+                <h1>
+                    Discover more.<br>
+                    Connect <span>better.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Everything happening in your campus community,
+                    in one place. Discover products, find reliable
+                    services and connect with student entrepreneurs
+                    and local businesses.
+                </p>
+
+                <form class="search-box"
+                      action="{% url 'marketplace:home' %}"
+                      method="get">
+
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="search"
+                        name="q"
+                        placeholder="What are you looking for?"
+                        value="{{ search_query }}"
+                        aria-label="Search products and services"
+                    >
+
+                    <button class="btn btn-primary" type="submit">
+                        Search →
+                    </button>
+                </form>
+
+                <div class="popular-searches">
+                    <span>Popular:</span>
+                    <a href="?q=Fashion#featured">Fashion</a>
+                    <a href="?q=Electronics#featured">Electronics</a>
+                    <a href="?q=Services#featured">Services</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="hero-photo">
+                    <div class="photo-overlay"></div>
+
+                    <div class="photo-caption">
+                        <span>One community. Endless possibilities.</span>
+                        <h3>Find your next opportunity.</h3>
+                    </div>
+                </div>
+
+                <div class="floating-card float-top">
+                    <div class="floating-icon">🛍️</div>
+                    <div>
+                        <strong>Explore products</strong>
+                        <small>Discover something new</small>
+                    </div>
+                </div>
+
+                <div class="floating-card float-bottom">
+                    <div class="floating-icon">🚀</div>
+                    <div>
+                        <strong>Grow your business</strong>
+                        <small>Reach more customers</small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TRUST STRIP -->
+
+    <section class="trust-strip">
+        <div class="container trust-content">
+            <div class="trust-item"><span>🎓</span> Student community</div>
+            <div class="trust-item"><span>🛒</span> Products & shopping</div>
+            <div class="trust-item"><span>🤝</span> Local connections</div>
+            <div class="trust-item"><span>💡</span> Entrepreneur opportunities</div>
+        </div>
+    </section>
+
+
+    <!-- DYNAMIC CATEGORIES -->
+
+    <section class="section" id="categories">
+        <div class="container">
+
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker">EXPLORE CAMPUSLINK</div>
+                    <h2>What are you looking for?</h2>
+                    <p>Discover products and services across your community.</p>
+                </div>
+
+                <a href="#featured" class="view-link">
+                    Explore all →
+                </a>
+            </div>
+
+            <div class="categories">
+
+                {% for category in categories %}
+
+                    <a href="?q={{ category.name|urlencode }}#featured"
+                       class="category">
+
+                        <div class="category-icon">🛍️</div>
+
+                        <h3>{{ category.name }}</h3>
+
+                        <p>
+                            {% if category.description %}
+                                {{ category.description|truncatewords:12 }}
+                            {% else %}
+                                Discover products and services in this category.
+                            {% endif %}
+                        </p>
+
+                        <span class="category-arrow">↗</span>
+
+                    </a>
+
+                {% empty %}
+
+                    <div class="empty-state">
+                        <div class="empty-icon">📂</div>
+                        <h3>No categories available</h3>
+                        <p>New marketplace categories will appear here.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- DYNAMIC FEATURED LISTINGS -->
+
+    <section class="section featured" id="featured">
+        <div class="container">
+
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker">THE MARKETPLACE</div>
+
+                    <h2>
+                        {% if search_query %}
+                            Search results
+                        {% else %}
+                            Discover what's out there
+                        {% endif %}
+                    </h2>
+
+                    <p>
+                        {% if search_query %}
+                            Results for "{{ search_query }}"
+                        {% else %}
+                            Discover products and services offered by our community.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <a href="{% url 'accounts:register' %}" class="view-link">
+                    Join CampusLink →
+                </a>
+            </div>
+
+            <div class="listings">
+
+                {% for listing in featured_listings %}
+
+                    <a href="{% url 'marketplace:listing_detail' listing.slug %}"
+                       class="listing"
+                       aria-label="View {{ listing.title }} details">
+
+                        <div class="listing-image">
+
+                            {% if listing.image %}
+                                <img
+                                    src="{{ listing.image.url }}"
+                                    alt="{{ listing.title }}"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <div class="image-placeholder">
+                                    {% if listing.listing_type == "PRODUCT" %}
+                                        🛍️
+                                    {% else %}
+                                        🛠️
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+
+                            <span class="listing-badge">
+                                {{ listing.get_listing_type_display }}
+                            </span>
+
+                        </div>
+
+                        <div class="listing-info">
+
+                            <span class="listing-category">
+                                {{ listing.category.name }}
+                            </span>
+
+                            <h3>{{ listing.title }}</h3>
+
+                            <p class="listing-description">
+                                {{ listing.description|truncatewords:18 }}
+                            </p>
+
+                            <div class="listing-bottom">
+
+                                <strong>
+                                    {% if listing.price is not None %}
+                                        KSh {{ listing.price|floatformat:2 }}
+                                    {% else %}
+                                        Contact seller
+                                    {% endif %}
+                                </strong>
+
+                                <span>{{ listing.location }}</span>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                {% empty %}
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">🔎</div>
+
+                        <h3>
+                            {% if search_query %}
+                                No matching listings found
+                            {% else %}
+                                Your marketplace is getting ready
+                            {% endif %}
+                        </h3>
+
+                        <p>
+                            {% if search_query %}
+                                Try a different search term to discover more.
+                            {% else %}
+                                New products and services will appear here.
+                            {% endif %}
+                        </p>
+
+                        {% if search_query %}
+                            <a href="{% url 'marketplace:home' %}"
+                               class="btn btn-primary">
+                                View all listings
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="section" id="how-it-works">
+        <div class="container">
+
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker">GETTING STARTED</div>
+                    <h2>Simple. Connected. Convenient.</h2>
+                    <p>CampusLink makes discovering and sharing opportunities easier.</p>
+                </div>
+            </div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <h3>Create your account</h3>
+                    <p>Join the community and set up your CampusLink account.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <h3>Discover opportunities</h3>
+                    <p>Explore products, services and businesses around you.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <h3>Connect and grow</h3>
+                    <p>Connect with sellers, find services or showcase your business.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- VENDOR CALL TO ACTION -->
+
+    <section class="vendor-section" id="vendors">
+        <div class="container">
+
+            <div class="vendor-box">
+
+                <div class="vendor-copy">
+                    <div class="section-kicker" style="color:#a6f1ce">
+                        FOR ENTREPRENEURS
+                    </div>
+
+                    <h2>Have something to sell?</h2>
+
+                    <p>
+                        Turn your ideas, products and skills into opportunities.
+                        Join CampusLink, showcase what you offer and connect
+                        with potential customers in your community.
+                    </p>
+                </div>
+
+                <a href="{% url 'accounts:register' %}" class="btn">
+                    Start selling →
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="{% url 'marketplace:home' %}"
+                   class="logo"
+                   style="color:white">
+                    Campus<span>Link.</span>
+                </a>
+
+                <p>
+                    Connecting students, entrepreneurs and businesses.
+                    Discover opportunities, build connections and grow together.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Explore</h4>
+                <a href="#categories">Categories</a>
+                <a href="#featured">Marketplace</a>
+                <a href="#how-it-works">How it works</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Get started</h4>
+                <a href="{% url 'accounts:register' %}">Create an account</a>
+                <a href="{% url 'accounts:login' %}">Sign in</a>
+                <a href="#vendors">Become a vendor</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <span>© {% now "Y" %} CampusLink. All rights reserved.</span>
+            <span>Built to connect. Designed to grow.</span>
+        </div>
+
+    </div>
+</footer>
+
+
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuToggle.addEventListener("click", function () {
+        const isOpen = mobileMenu.classList.toggle("open");
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    mobileMenu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            mobileMenu.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
+        });
+    });
+</script>
+
+</body>
+</html>

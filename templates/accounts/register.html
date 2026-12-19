@@ -1,0 +1,265 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join CampusLink</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            background: #f4f7fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 16px;
+            color: #172033;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 580px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(20, 35, 60, 0.12);
+        }
+
+        .welcome {
+            background: linear-gradient(145deg, #102b46, #164b59);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 55px;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #36d399;
+        }
+
+        .welcome h1 {
+            font-size: 36px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .welcome p {
+            color: #d2e3e9;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .welcome .tagline {
+            margin-top: 35px;
+            color: #36d399;
+            font-weight: 600;
+        }
+
+        .form-section {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-section h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #778397;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-section p {
+            margin-bottom: 17px;
+        }
+
+        .form-section label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-section input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce3ec;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .form-section input:focus {
+            border-color: #16a879;
+            box-shadow: 0 0 0 3px rgba(22, 168, 121, 0.12);
+        }
+
+        .helptext {
+            display: block;
+            font-size: 12px;
+            color: #8490a0;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .helptext ul {
+            padding-left: 18px;
+            margin-top: 5px;
+        }
+
+        .errorlist {
+            color: #dc3545;
+            font-size: 12px;
+            list-style: none;
+            margin-bottom: 7px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #12a875;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #0d8960;
+            transform: translateY(-1px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #778397;
+        }
+
+        .login-link a {
+            color: #10966d;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                padding: 30px;
+            }
+
+            .brand {
+                margin-bottom: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 28px;
+            }
+
+            .form-section {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <section class="welcome">
+        <div class="brand">Campus<span>Link</span></div>
+
+        <h1>Your Campus.<br>Your Marketplace.</h1>
+
+        <p>
+            Discover products, connect with student entrepreneurs,
+            find local services and grow your business.
+        </p>
+
+        <p class="tagline">
+            Connecting opportunities. Building community.
+        </p>
+    </section>
+
+    <section class="form-section">
+
+        <h2>Create an account</h2>
+        <p class="subtitle">
+            Join the CampusLink community today.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                {{ form.non_field_errors }}
+            {% endif %}
+
+            {% for field in form %}
+                <p>
+                    {{ field.label_tag }}
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <span class="helptext">
+                            {{ field.help_text|safe }}
+                        </span>
+                    {% endif %}
+
+                    {{ field.errors }}
+                </p>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">
+                Create My Account
+            </button>
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="#">Sign in</a>
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>
