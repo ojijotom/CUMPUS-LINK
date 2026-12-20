@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Enquiries | CampusLink</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f7fa;
+            color: #102b46;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 6%;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: #102b46;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #12a875;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #102b46;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #07845b;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: #07845b;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        h1 {
+            font-size: 34px;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 5px 20px rgba(16,43,70,.04);
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .stat-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .new {
+            color: #946200;
+        }
+
+        .responded {
+            color: #07845b;
+        }
+
+        .closed {
+            color: #64748b;
+        }
+
+        .enquiry-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 26px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(16,43,70,.05);
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 14px;
+        }
+
+        .product {
+            color: #102b46;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .product:hover {
+            color: #07845b;
+        }
+
+        .status {
+            display: inline-flex;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status.new {
+            background: #fff3d9;
+            color: #946200;
+        }
+
+        .status.responded {
+            background: #e2f7ed;
+            color: #07845b;
+        }
+
+        .status.closed {
+            background: #e9edf2;
+            color: #526579;
+        }
+
+        .seller {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .section-label {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .message {
+            background: #f4f7fa;
+            border: 1px solid #e2e8f0;
+            padding: 16px;
+            border-radius: 12px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .date {
+            color: #64748b;
+            font-size: 12px;
+            margin: 10px 0 16px;
+        }
+
+        .seller-reply {
+            background: #eaf8f1;
+            border-left: 4px solid #12a875;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+        .seller-reply p {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.7;
+        }
+
+        .pending {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 16px;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 11px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            color: #102b46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .view-btn:hover {
+            background: #f0f9f5;
+            border-color: #12a875;
+        }
+
+        .alert {
+            background: #e8f7f0;
+            color: #07845b;
+            border: 1px solid #ccebdd;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .alert.error {
+            background: #fff1f0;
+            color: #b42318;
+        }
+
+        .empty {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 55px 20px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .empty h2 {
+            color: #102b46;
+            margin-bottom: 10px;
+        }
+
+        .empty a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #07845b;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .top-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .enquiry-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                flex-wrap: wrap;
+                padding: 15px;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{% url 'marketplace:home' %}" class="logo">
+        Campus<span>Link</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="{% url 'marketplace:home' %}">
+            Marketplace
+        </a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="heading">
+
+        <div class="eyebrow">
+            Buyer Dashboard
+        </div>
+
+        <h1>My Enquiries</h1>
+
+        <p>
+            Track your enquiries and read responses
+            from CampusLink vendors.
+        </p>
+
+    </section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {{ message.tags }}" role="status">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-label">Total Enquiries</div>
+            <div class="stat-number">{{ total_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">New</div>
+            <div class="stat-number new">{{ new_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Responded</div>
+            <div class="stat-number responded">{{ responded_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Closed</div>
+            <div class="stat-number closed">{{ closed_count }}</div>
+        </div>
+
+    </section>
+
+    {% if enquiries %}
+
+        {% for enquiry in enquiries %}
+
+            <article class="enquiry-card">
+
+                <div class="top-row">
+
+                    <h2 class="product">
+                        {{ enquiry.listing.title }}
+                    </h2>
+
+                    <span class="status
+                        {% if enquiry.status == 'NEW' %}
+                            new
+                        {% elif enquiry.status == 'RESPONDED' %}
+                            responded
+                        {% elif enquiry.status == 'CLOSED' %}
+                            closed
+                        {% endif %}">
+
+                        {{ enquiry.get_status_display }}
+
+                    </span>
+
+                </div>
+
+                <p class="seller">
+                    Seller: <strong>{{ enquiry.listing.vendor.username }}</strong>
+                </p>
+
+                <div class="section-label">
+                    Your message
+                </div>
+
+                <div class="message">{{ enquiry.message }}</div>
+
+                <p class="date">
+                    Sent {{ enquiry.created_at|date:"d M Y, H:i" }}
+                </p>
+
+                {% if enquiry.seller_reply %}
+
+                    <div class="seller-reply">
+
+                        <div class="section-label">
+                            Seller's response
+                        </div>
+
+                        <p>{{ enquiry.seller_reply }}</p>
+
+                        {% if enquiry.replied_at %}
+                            <div class="date">
+                                Replied {{ enquiry.replied_at|date:"d M Y, H:i" }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% elif enquiry.status == 'NEW' %}
+
+                    <p class="pending">
+                        Awaiting the seller's response.
+                    </p>
+
+                {% endif %}
+
+                {% if enquiry.status == 'CLOSED' %}
+                    <p class="pending">
+                        This enquiry has been closed.
+                    </p>
+                {% endif %}
+
+                {% if enquiry.listing.status == 'PUBLISHED' %}
+
+                    <a class="view-btn"
+                       href="{% url 'marketplace:listing_detail' enquiry.listing.slug %}">
+                        View Listing →
+                    </a>
+
+                {% else %}
+
+                    <p class="pending">
+                        This listing is no longer available.
+                    </p>
+
+                {% endif %}
+
+            </article>
+
+        {% endfor %}
+
+    {% else %}
+
+        <section class="empty">
+
+            <h2>No enquiries yet</h2>
+
+            <p>
+                Explore the marketplace and contact a seller
+                about a product or service.
+            </p>
+
+            <a href="{% url 'marketplace:home' %}">
+                Explore Marketplace
+            </a>
+
+        </section>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    © {% now "Y" %} CampusLink.
+    Connecting students and opportunities.
+</footer>
+
+</body>
+</html>

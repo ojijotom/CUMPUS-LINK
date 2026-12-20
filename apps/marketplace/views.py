@@ -1,4 +1,6 @@
 
+from functools import wraps
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
@@ -7,9 +9,29 @@ from django.shortcuts import render, get_object_or_404, redirect
 from .forms import ListingForm
 from .models import Category, Listing
 
-# =========================
-# HOMEPAGE
-# =========================
+
+def approved_vendor_required(view_func):
+
+    @login_required
+    @wraps(view_func)
+    def wrapper(request, *args, **kwargs):
+
+        allowed_roles = [
+            "STUDENT_VENDOR",
+            "BUSINESS_VENDOR",
+        ]
+
+        if request.user.role not in allowed_roles:
+            messages.warning(
+                request,
+                "You need an approved vendor account to access seller tools."
+            )
+            return redirect("accounts:vendor_application")
+
+        return view_func(request, *args, **kwargs)
+
+    return wrapper
+
 
 def home(request):
     search_query = request.GET.get("q", "").strip()
@@ -35,9 +57,6 @@ def home(request):
 
     return render(request, "marketplace/home.html", context)
 
-# =========================
-# LISTING DETAILS
-# =========================
 
 def listing_detail(request, slug):
     listing = get_object_or_404(
@@ -56,17 +75,10 @@ def listing_detail(request, slug):
         "related_listings": related_listings,
     }
 
-    return render(
-        request,
-        "marketplace/listing_detail.html",
-        context
-    )
+    return render(request, "marketplace/listing_detail.html", context)
 
-# =========================
-# SELLER DASHBOARD
-# =========================
 
-@login_required
+@approved_vendor_required
 def seller_dashboard(request):
     my_listings = Listing.objects.filter(
         vendor=request.user
@@ -92,11 +104,8 @@ def seller_dashboard(request):
         context
     )
 
-# =========================
-# CREATE LISTING
-# =========================
 
-@login_required
+@approved_vendor_required
 def create_listing(request):
     if request.method == "POST":
         form = ListingForm(request.POST, request.FILES)
@@ -122,11 +131,8 @@ def create_listing(request):
         {"form": form}
     )
 
-# =========================
-# EDIT LISTING
-# =========================
 
-@login_required
+@approved_vendor_required
 def edit_listing(request, slug):
     listing = get_object_or_404(
         Listing,

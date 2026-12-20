@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Seller Dashboard | CampusLink</title>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -23,7 +24,11 @@
             --shadow: 0 8px 30px rgba(16,36,58,.05);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
             font-family: 'DM Sans', sans-serif;
@@ -31,9 +36,17 @@
             color: var(--text);
         }
 
-        a { text-decoration: none; color: inherit; }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-        .layout { min-height: 100vh; display: flex; }
+        .layout {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* SIDEBAR */
 
         .sidebar {
             width: 250px;
@@ -52,7 +65,9 @@
             margin: 0 0 42px 8px;
         }
 
-        .brand span { color: #35d6a1; }
+        .brand span {
+            color: #35d6a1;
+        }
 
         .nav-label {
             color: #91a4b8;
@@ -74,9 +89,16 @@
             transition: .2s;
         }
 
-        .nav-link:hover, .nav-link.active {
+        .nav-link:hover,
+        .nav-link.active {
             background: rgba(53,214,161,.13);
             color: #54e5b5;
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
         }
 
         .sidebar-bottom {
@@ -85,7 +107,12 @@
             padding-top: 20px;
         }
 
-        .main { flex: 1; min-width: 0; }
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
 
         .topbar {
             height: 78px;
@@ -97,8 +124,14 @@
             padding: 0 38px;
         }
 
-        .breadcrumb { color: var(--muted); font-size: 13px; }
-        .breadcrumb strong { color: var(--text); }
+        .breadcrumb {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .breadcrumb strong {
+            color: var(--text);
+        }
 
         .user {
             display: flex;
@@ -119,7 +152,11 @@
             font-weight: 800;
         }
 
-        .content { padding: 38px; max-width: 1450px; margin: auto; }
+        .content {
+            padding: 38px;
+            max-width: 1450px;
+            margin: auto;
+        }
 
         .welcome {
             display: flex;
@@ -135,7 +172,11 @@
             letter-spacing: -.8px;
         }
 
-        .welcome p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+        .welcome p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 8px;
+        }
 
         .primary-btn {
             background: var(--green);
@@ -150,7 +191,12 @@
             transition: .2s;
         }
 
-        .primary-btn:hover { background: #087d5d; transform: translateY(-1px); }
+        .primary-btn:hover {
+            background: #087d5d;
+            transform: translateY(-1px);
+        }
+
+        /* STATISTICS */
 
         .stats {
             display: grid;
@@ -194,7 +240,13 @@
             margin-top: 16px;
         }
 
-        .stat-note { color: var(--muted); font-size: 12px; margin-top: 4px; }
+        .stat-note {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* LISTINGS PANEL */
 
         .panel {
             background: white;
@@ -217,13 +269,27 @@
             font-size: 17px;
         }
 
-        .panel-header p { color: var(--muted); font-size: 12px; margin-top: 5px; }
+        .panel-header p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
 
-        .view-link { color: var(--green); font-size: 13px; font-weight: 700; }
+        .view-link {
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 700;
+        }
 
-        .table-wrap { overflow-x: auto; }
+        .table-wrap {
+            overflow-x: auto;
+        }
 
-        table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
 
         th {
             text-align: left;
@@ -241,8 +307,15 @@
             font-size: 13px;
         }
 
-        .product-name { font-weight: 700; }
-        .product-category { color: var(--muted); font-size: 11px; margin-top: 5px; }
+        .product-name {
+            font-weight: 700;
+        }
+
+        .product-category {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
 
         .status {
             display: inline-block;
@@ -252,227 +325,417 @@
             font-weight: 700;
         }
 
-        .published { color: #087d5d; background: #e7f7f1; }
-        .draft { color: #986b17; background: #fff5dc; }
-        .archived { color: #687789; background: #edf0f4; }
+        .published {
+            color: #087d5d;
+            background: #e7f7f1;
+        }
+
+        .draft {
+            color: #986b17;
+            background: #fff5dc;
+        }
+
+        .archived {
+            color: #687789;
+            background: #edf0f4;
+        }
+
+        .actions {
+            color: var(--green);
+            font-weight: 700;
+            margin-right: 12px;
+        }
+
+        /* EMPTY STATE */
 
         .empty {
             text-align: center;
             padding: 55px 20px;
         }
 
-        .empty-icon { font-size: 38px; margin-bottom: 13px; }
-        .empty h3 { font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 8px; }
-        .empty p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+        .empty-icon {
+            font-size: 38px;
+            margin-bottom: 13px;
+        }
 
-        .actions { color: var(--green); font-weight: 700; }
+        .empty h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        /* RESPONSIVE */
 
         @media(max-width: 1000px) {
-            .stats { grid-template-columns: repeat(2, 1fr); }
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media(max-width: 700px) {
-            .sidebar { width: 65px; padding: 25px 9px; }
-            .brand { font-size: 0; margin: 0 0 38px; text-align: center; }
-            .brand span { font-size: 23px; }
-            .nav-label, .nav-text { display: none; }
-            .nav-link { justify-content: center; padding: 14px 5px; font-size: 18px; }
-            .topbar { padding: 0 15px; height: 65px; }
-            .content { padding: 24px 15px; }
-            .welcome { align-items: flex-start; flex-direction: column; }
-            h1 { font-size: 23px; }
-            .stats { gap: 10px; }
-            .stat-card { padding: 16px; }
-            .stat-number { font-size: 24px; }
-            .panel-header { padding: 18px; }
+            .sidebar {
+                width: 65px;
+                padding: 25px 9px;
+            }
+
+            .brand {
+                font-size: 0;
+                margin: 0 0 38px;
+                text-align: center;
+            }
+
+            .brand span {
+                font-size: 23px;
+            }
+
+            .nav-label,
+            .nav-text {
+                display: none;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 14px 5px;
+            }
+
+            .nav-icon {
+                font-size: 18px;
+            }
+
+            .topbar {
+                padding: 0 15px;
+                height: 65px;
+            }
+
+            .content {
+                padding: 24px 15px;
+            }
+
+            .welcome {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-number {
+                font-size: 24px;
+            }
+
+            .panel-header {
+                padding: 18px;
+            }
         }
 
         @media(max-width: 380px) {
-            .stats { grid-template-columns: 1fr; }
+            .stats {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body>
+
 <div class="layout">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
-        <a href="{% url 'marketplace:home' %}" class="brand">Campus<span>Link.</span></a>
+
+        <a href="{% url 'marketplace:home' %}" class="brand">
+            Campus<span>Link.</span>
+        </a>
 
         <div class="nav-label">WORKSPACE</div>
 
         <a href="{% url 'marketplace:seller_dashboard' %}" class="nav-link active">
-            <span>▦</span><span class="nav-text">Dashboard</span>
+            <span class="nav-icon">▦</span>
+            <span class="nav-text">Dashboard</span>
         </a>
 
         <a href="#my-listings" class="nav-link">
-            <span>▤</span><span class="nav-text">My Listings</span>
+            <span class="nav-icon">▤</span>
+            <span class="nav-text">My Listings</span>
+        </a>
+
+        <a href="{% url 'enquiries:seller_enquiries' %}" class="nav-link">
+            <span class="nav-icon">✉</span>
+            <span class="nav-text">My Enquiries</span>
         </a>
 
         <a href="{% url 'marketplace:home' %}" class="nav-link">
-            <span>⌕</span><span class="nav-text">Browse Marketplace</span>
+            <span class="nav-icon">⌕</span>
+            <span class="nav-text">Browse Marketplace</span>
         </a>
 
         <div class="sidebar-bottom">
             <a href="{% url 'marketplace:home' %}" class="nav-link">
-                <span>←</span><span class="nav-text">Back to Website</span>
+                <span class="nav-icon">←</span>
+                <span class="nav-text">Back to Website</span>
             </a>
         </div>
+
     </aside>
 
+    <!-- MAIN -->
     <main class="main">
 
         <header class="topbar">
-            <div class="breadcrumb">Workspace / <strong>Dashboard</strong></div>
+
+            <div class="breadcrumb">
+                Workspace / <strong>Dashboard</strong>
+            </div>
 
             <div class="user">
-                <div class="avatar">{{ request.user.username|first|upper }}</div>
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
                 <span>{{ request.user.username }}</span>
             </div>
+
         </header>
 
         <div class="content">
 
+            <!-- WELCOME -->
             <section class="welcome">
+
                 <div>
-                    <h1>Welcome back, {{ request.user.username }} 👋</h1>
-                    <p>Here's what's happening with your CampusLink listings.</p>
+                    <h1>
+                        Welcome back, {{ request.user.username }} 👋
+                    </h1>
+
+                    <p>
+                        Here's what's happening with your CampusLink listings.
+                    </p>
                 </div>
 
                 <a href="{% url 'marketplace:create_listing' %}" class="primary-btn">
-    + Add New Listing
-</a>
+                    + Add New Listing
+                </a>
+
             </section>
 
+            <!-- STATISTICS -->
             <section class="stats">
 
                 <div class="stat-card">
+
                     <div class="stat-top">
                         Total Listings
                         <span class="stat-icon">▤</span>
                     </div>
-                    <div class="stat-number">{{ total_listings }}</div>
-                    <div class="stat-note">All your marketplace listings</div>
+
+                    <div class="stat-number">
+                        {{ total_listings }}
+                    </div>
+
+                    <div class="stat-note">
+                        All your marketplace listings
+                    </div>
+
                 </div>
 
                 <div class="stat-card">
+
                     <div class="stat-top">
                         Published
                         <span class="stat-icon">✓</span>
                     </div>
-                    <div class="stat-number">{{ published_listings }}</div>
-                    <div class="stat-note">Visible on the marketplace</div>
+
+                    <div class="stat-number">
+                        {{ published_listings }}
+                    </div>
+
+                    <div class="stat-note">
+                        Visible on the marketplace
+                    </div>
+
                 </div>
 
                 <div class="stat-card">
+
                     <div class="stat-top">
                         Drafts
                         <span class="stat-icon">✎</span>
                     </div>
-                    <div class="stat-number">{{ draft_listings }}</div>
-                    <div class="stat-note">Listings awaiting publication</div>
+
+                    <div class="stat-number">
+                        {{ draft_listings }}
+                    </div>
+
+                    <div class="stat-note">
+                        Listings awaiting publication
+                    </div>
+
                 </div>
 
                 <div class="stat-card">
+
                     <div class="stat-top">
                         Archived
                         <span class="stat-icon">▣</span>
                     </div>
-                    <div class="stat-number">{{ archived_listings }}</div>
-                    <div class="stat-note">Inactive listings</div>
+
+                    <div class="stat-number">
+                        {{ archived_listings }}
+                    </div>
+
+                    <div class="stat-note">
+                        Inactive listings
+                    </div>
+
                 </div>
 
             </section>
 
+            <!-- MY LISTINGS -->
             <section class="panel" id="my-listings">
 
                 <div class="panel-header">
+
                     <div>
                         <h2>My Listings</h2>
-                        <p>Manage your products and services.</p>
+
+                        <p>
+                            Manage your products and services.
+                        </p>
                     </div>
+
                     <a href="{% url 'marketplace:home' %}" class="view-link">
                         Browse marketplace →
                     </a>
+
                 </div>
 
                 {% if my_listings %}
 
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Listing</th>
-                                <th>Price</th>
-                                <th>Status</th>
-                                <th>Date Added</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
+                    <div class="table-wrap">
 
-                        <tbody>
-                            {% for listing in my_listings %}
-                            <tr>
-                                <td>
-                                    <div class="product-name">{{ listing.title }}</div>
-                                    <div class="product-category">{{ listing.category.name }}</div>
-                                </td>
+                        <table>
 
-                                <td>
-                                    {% if listing.price != None %}
-                                        KSh {{ listing.price|floatformat:2 }}
-                                    {% else %}
-                                        Negotiable
-                                    {% endif %}
-                                </td>
+                            <thead>
+                                <tr>
+                                    <th>Listing</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Date Added</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
 
-                                <td>
-                                    <span class="status
-                                        {% if listing.status == 'PUBLISHED' %}published
-                                        {% elif listing.status == 'DRAFT' %}draft
-                                        {% else %}archived{% endif %}">
-                                        {{ listing.get_status_display }}
-                                    </span>
-                                </td>
+                            <tbody>
 
-                                <td>{{ listing.created_at|date:"d M Y" }}</td>
-<td>
-    {% if listing.status == 'PUBLISHED' %}
-        <a class="actions"
-           href="{% url 'marketplace:listing_detail' listing.slug %}">
-            View
-        </a>
-    {% endif %}
+                                {% for listing in my_listings %}
 
-    <a class="actions"
-       href="{% url 'marketplace:edit_listing' listing.slug %}">
-        Edit
-    </a>
-</td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
+                                    <tr>
+
+                                        <td>
+                                            <div class="product-name">
+                                                {{ listing.title }}
+                                            </div>
+
+                                            <div class="product-category">
+                                                {{ listing.category.name }}
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            {% if listing.price != None %}
+                                                KSh {{ listing.price|floatformat:2 }}
+                                            {% else %}
+                                                Negotiable
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+
+                                            <span class="status
+                                                {% if listing.status == 'PUBLISHED' %}published
+                                                {% elif listing.status == 'DRAFT' %}draft
+                                                {% else %}archived{% endif %}">
+
+                                                {{ listing.get_status_display }}
+
+                                            </span>
+
+                                        </td>
+
+                                        <td>
+                                            {{ listing.created_at|date:"d M Y" }}
+                                        </td>
+
+                                        <td>
+
+                                            {% if listing.status == 'PUBLISHED' %}
+
+                                                <a class="actions"
+                                                   href="{% url 'marketplace:listing_detail' listing.slug %}">
+                                                    View
+                                                </a>
+
+                                            {% endif %}
+
+                                            <a class="actions"
+                                               href="{% url 'marketplace:edit_listing' listing.slug %}">
+                                                Edit
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
 
                 {% else %}
 
-                <div class="empty">
-                    <div class="empty-icon">🛍️</div>
-                    <h3>Your marketplace journey starts here</h3>
-                    <p>You haven't created any listings yet.</p>
-<a href="{% url 'marketplace:create_listing' %}" class="primary-btn">
-    Create Your First Listing
-</a>                
-                </div>
-            
+                    <div class="empty">
+
+                        <div class="empty-icon">🛍️</div>
+
+                        <h3>Your marketplace journey starts here</h3>
+
+                        <p>
+                            You haven't created any listings yet.
+                        </p>
+
+                        <a href="{% url 'marketplace:create_listing' %}" class="primary-btn">
+                            Create Your First Listing
+                        </a>
+
+                    </div>
 
                 {% endif %}
 
             </section>
 
         </div>
+
     </main>
+
 </div>
+
 </body>
 </html>

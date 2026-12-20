@@ -1,0 +1,875 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vendor Management | CampusLink Admin</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #102b46;
+            --green: #12a875;
+            --green-dark: #07845b;
+            --background: #f5f8fa;
+            --white: #fff;
+            --muted: #718096;
+            --border: #e8edf0;
+            --red: #dc5656;
+            --orange: #d18a28;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--navy);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: var(--navy);
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 45px;
+            padding-left: 10px;
+        }
+
+        .brand span {
+            color: #36d49a;
+        }
+
+        .sidebar-label {
+            color: #93a8bb;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            padding: 0 10px;
+            margin-bottom: 13px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 12px;
+            border-radius: 9px;
+            color: #c1cfda;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .sidebar a.active,
+        .sidebar a:hover {
+            background: #1d4562;
+            color: white;
+        }
+
+        .sidebar .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid #ffffff20;
+            padding-top: 20px;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 76px;
+            padding: 0 35px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .topbar h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .avatar {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e4f7ee;
+            color: var(--green-dark);
+            font-weight: 800;
+        }
+
+        .content {
+            padding: 35px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+            letter-spacing: -.7px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .date-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            margin-bottom: 22px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 9px;
+            background: #e6f7ee;
+            color: #08764e;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 19px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #e8f7f0;
+            font-size: 18px;
+        }
+
+        .stat-card h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+        }
+
+        .stat-card small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* APPLICATION PANEL */
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 23px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-header h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .panel-header p {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .filters {
+            display: flex;
+            gap: 9px;
+        }
+
+        .filters input,
+        .filters select {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            outline: none;
+            background: white;
+            color: var(--navy);
+            font-size: 11px;
+            min-width: 120px;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: var(--green);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            padding: 15px 20px;
+            text-align: left;
+            color: var(--muted);
+            background: #fafcfd;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+        }
+
+        td {
+            padding: 17px 20px;
+            border-top: 1px solid var(--border);
+            vertical-align: middle;
+            font-size: 12px;
+        }
+
+        .applicant {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .applicant-avatar {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            background: #edf5f7;
+            border-radius: 50%;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .applicant strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .applicant small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .type-label {
+            display: inline-block;
+            padding: 6px 9px;
+            background: #eef4fb;
+            color: #315e87;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .status-PENDING {
+            background: #fff5df;
+            color: #a86c0a;
+        }
+
+        .status-APPROVED {
+            background: #e4f7ee;
+            color: #07845b;
+        }
+
+        .status-REJECTED {
+            background: #fdecec;
+            color: #c13d3d;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 7px;
+        }
+
+        .action-btn {
+            padding: 8px 11px;
+            border: none;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .approve-btn {
+            background: #e4f7ee;
+            color: #07845b;
+        }
+
+        .reject-btn {
+            background: #fdecec;
+            color: #c13d3d;
+        }
+
+        .action-btn:hover {
+            filter: brightness(.96);
+        }
+
+        .reviewed {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+            color: var(--muted);
+        }
+
+        .empty strong {
+            display: block;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .empty span {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1050px) {
+            .sidebar {
+                width: 205px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .panel-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .filters {
+                width: 100%;
+            }
+
+            .filters input {
+                flex: 1;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+                display: block;
+            }
+
+            .brand {
+                margin: 0 0 15px;
+            }
+
+            .sidebar-label,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                gap: 7px;
+                overflow-x: auto;
+            }
+
+            .sidebar a {
+                white-space: nowrap;
+                margin: 0;
+                padding: 10px;
+            }
+
+            .topbar {
+                padding: 0 17px;
+                height: 65px;
+            }
+
+            .content {
+                padding: 23px 15px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-card h2 {
+                font-size: 23px;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .filters input,
+            .filters select {
+                width: 100%;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="{% url 'marketplace:home' %}" class="brand">
+            Campus<span>Link.</span>
+        </a>
+
+        <div class="sidebar-label">ADMINISTRATION</div>
+
+        <nav>
+            <a href="{% url 'accounts:vendor_management' %}" class="active">
+                📋 Vendor applications
+            </a>
+
+            <a href="{% url 'admin:index' %}">
+                ⚙ Django administration
+            </a>
+
+            <a href="{% url 'marketplace:home' %}">
+                🏠 View marketplace
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'accounts:logout' %}">
+                ← Return to logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+            <h2>Vendor Management</h2>
+
+            <div class="admin-profile">
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <span>{{ request.user.username }}</span>
+            </div>
+        </header>
+
+
+        <div class="content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Vendor Applications</h1>
+                    <p>Review applications and manage seller access across CampusLink.</p>
+                </div>
+
+                <div class="date-label">
+                    Administrator dashboard
+                </div>
+            </div>
+
+
+            <!-- DJANGO MESSAGES -->
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Total applications</span>
+                        <div class="stat-icon">📄</div>
+                    </div>
+
+                    <h2>{{ total_applications }}</h2>
+                    <small>All submitted applications</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Pending review</span>
+                        <div class="stat-icon">⏳</div>
+                    </div>
+
+                    <h2>{{ pending_count }}</h2>
+                    <small>Awaiting administrator action</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Approved</span>
+                        <div class="stat-icon">✅</div>
+                    </div>
+
+                    <h2>{{ approved_count }}</h2>
+                    <small>Successfully approved vendors</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Rejected</span>
+                        <div class="stat-icon">❌</div>
+                    </div>
+
+                    <h2>{{ rejected_count }}</h2>
+                    <small>Applications not approved</small>
+                </div>
+
+            </section>
+
+
+            <!-- APPLICATIONS TABLE -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>All applications</h2>
+                        <p>Review applicant details and application status.</p>
+                    </div>
+
+                    <form method="get"
+                          action="{% url 'accounts:vendor_management' %}"
+                          class="filters">
+
+                        <input
+                            type="search"
+                            name="q"
+                            placeholder="Search applicants..."
+                            value="{{ search_query }}"
+                            aria-label="Search applicants"
+                        >
+
+                        <select name="status" aria-label="Filter by status">
+                            <option value="">All statuses</option>
+
+                            <option value="PENDING"
+                                {% if selected_status == "PENDING" %}selected{% endif %}>
+                                Pending
+                            </option>
+
+                            <option value="APPROVED"
+                                {% if selected_status == "APPROVED" %}selected{% endif %}>
+                                Approved
+                            </option>
+
+                            <option value="REJECTED"
+                                {% if selected_status == "REJECTED" %}selected{% endif %}>
+                                Rejected
+                            </option>
+                        </select>
+
+                        <button type="submit" class="action-btn approve-btn">
+                            Filter
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Applicant</th>
+                                <th>Application type</th>
+                                <th>Organization</th>
+                                <th>Date submitted</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for application in applications %}
+
+                                <tr>
+
+                                    <td>
+                                        <div class="applicant">
+
+                                            <div class="applicant-avatar">
+                                                {{ application.user.username|first|upper }}
+                                            </div>
+
+                                            <div>
+                                                <strong>
+                                                    {{ application.user.get_full_name|default:application.user.username }}
+                                                </strong>
+
+                                                <small>
+                                                    {{ application.user.email }}
+                                                </small>
+                                            </div>
+
+                                        </div>
+                                    </td>
+
+
+                                    <td>
+                                        <span class="type-label">
+                                            {{ application.get_application_type_display }}
+                                        </span>
+                                    </td>
+
+
+                                    <td>
+                                        {% if application.organization_name %}
+                                            {{ application.organization_name }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+
+
+                                    <td>
+                                        {{ application.submitted_at|date:"d M Y" }}
+                                    </td>
+
+
+                                    <td>
+                                        <span class="status status-{{ application.status }}">
+                                            {{ application.get_status_display }}
+                                        </span>
+                                    </td>
+
+
+                                    <td>
+
+                                        {% if application.status == "PENDING" %}
+
+                                            <div class="action-buttons">
+
+                                                <form method="post"
+                                                      action="{% url 'accounts:approve_vendor_application' application.id %}"
+                                                      onsubmit="return confirm('Approve this vendor application?');">
+
+                                                    {% csrf_token %}
+
+                                                    <button type="submit"
+                                                            class="action-btn approve-btn">
+                                                        Approve
+                                                    </button>
+
+                                                </form>
+
+
+                                                <form method="post"
+                                                      action="{% url 'accounts:reject_vendor_application' application.id %}"
+                                                      onsubmit="return confirm('Reject this vendor application?');">
+
+                                                    {% csrf_token %}
+
+                                                    <button type="submit"
+                                                            class="action-btn reject-btn">
+                                                        Reject
+                                                    </button>
+
+                                                </form>
+
+                                            </div>
+
+                                        {% else %}
+
+                                            <div class="reviewed">
+                                                {% if application.reviewed_by %}
+                                                    By {{ application.reviewed_by.username }}
+                                                {% else %}
+                                                    Reviewed
+                                                {% endif %}
+                                            </div>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% empty %}
+
+                                <tr>
+                                    <td colspan="6">
+
+                                        <div class="empty">
+                                            <span>📂</span>
+
+                                            <strong>No applications found</strong>
+
+                                            There are no applications matching your search.
+                                        </div>
+
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

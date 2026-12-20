@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seller Enquiries | CampusLink</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f7fa;
+            color: #102b46;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+
+        .navbar {
+            background: #ffffff;
+            padding: 18px 6%;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: #102b46;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #12a875;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #102b46;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .nav-links a:hover {
+            color: #07845b;
+        }
+
+        /* Main Layout */
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: #07845b;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        h1 {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Statistics */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 5px 20px rgba(16,43,70,.04);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .stat-new {
+            color: #b7791f;
+        }
+
+        .stat-responded {
+            color: #07845b;
+        }
+
+        .stat-closed {
+            color: #64748b;
+        }
+
+        /* Notifications */
+
+        .alert {
+            padding: 15px 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            background: #e8f7f0;
+            color: #07845b;
+            border: 1px solid #ccebdd;
+        }
+
+        .alert.error {
+            background: #fff1f0;
+            color: #b42318;
+            border-color: #fecdca;
+        }
+
+        /* Enquiry Cards */
+
+        .enquiry-card {
+            background: #ffffff;
+            padding: 26px;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(16,43,70,.05);
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        .product {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 21px;
+            color: #102b46;
+            text-decoration: none;
+        }
+
+        .product:hover {
+            color: #07845b;
+        }
+
+        /* Status Badges */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status.new {
+            background: #fff3d9;
+            color: #946200;
+        }
+
+        .status.responded {
+            background: #e2f7ed;
+            color: #07845b;
+        }
+
+        .status.closed {
+            background: #e9edf2;
+            color: #526579;
+        }
+
+        /* Buyer Information */
+
+        .sender {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .sender strong {
+            color: #102b46;
+        }
+
+        .message {
+            background: #f4f7fa;
+            border: 1px solid #e8edf2;
+            padding: 18px;
+            border-radius: 12px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin-bottom: 12px;
+        }
+
+        .date {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        /* Seller Response */
+
+        .seller-reply {
+            background: #eaf8f1;
+            border-left: 4px solid #12a875;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .reply-box {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .reply-box h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .reply-box textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 15px;
+            border: 1px solid #d5dee7;
+            border-radius: 12px;
+            background: #fbfcfd;
+            color: #102b46;
+            font: inherit;
+            resize: vertical;
+        }
+
+        .reply-box textarea:focus {
+            outline: none;
+            border-color: #12a875;
+            box-shadow: 0 0 0 3px rgba(18,168,117,.12);
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .reply-btn {
+            padding: 12px 20px;
+            background: #12a875;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .reply-btn:hover {
+            background: #07845b;
+        }
+
+        .close-btn {
+            padding: 11px 18px;
+            background: #ffffff;
+            color: #526579;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            background: #f1f5f9;
+            color: #102b46;
+        }
+
+        /* Empty State */
+
+        .empty {
+            background: #ffffff;
+            padding: 55px 20px;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty h2 {
+            color: #102b46;
+            margin-bottom: 10px;
+        }
+
+        .empty a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #12a875;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 768px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .enquiry-card {
+                padding: 20px;
+            }
+
+            .top-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .container {
+                padding: 0 15px;
+                margin: 25px auto;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{% url 'marketplace:home' %}" class="logo">
+        Campus<span>Link</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="{% url 'marketplace:home' %}">
+            Marketplace
+        </a>
+
+        <a href="{% url 'marketplace:seller_dashboard' %}">
+            Seller Dashboard
+        </a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <div class="heading">
+
+        <div class="eyebrow">
+            Seller Management
+        </div>
+
+        <h1>Seller Enquiries</h1>
+
+        <p>
+            Manage customer messages, respond to enquiries
+            and track conversations about your listings.
+        </p>
+
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {{ message.tags }}" role="status">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Enquiry Statistics -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-label">Total Enquiries</div>
+            <div class="stat-number">
+                {{ enquiries|length }}
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">New</div>
+            <div class="stat-number stat-new">
+                {{ new_count|default:"0" }}
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Responded</div>
+            <div class="stat-number stat-responded">
+                {{ responded_count|default:"0" }}
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Closed</div>
+            <div class="stat-number stat-closed">
+                {{ closed_count|default:"0" }}
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Enquiry List -->
+
+    {% if enquiries %}
+
+        {% for enquiry in enquiries %}
+
+            <article class="enquiry-card">
+
+                <div class="top-row">
+
+                    <a class="product"
+                       href="{% url 'marketplace:listing_detail' enquiry.listing.slug %}">
+                        {{ enquiry.listing.title }}
+                    </a>
+
+                    <span class="status
+                        {% if enquiry.status == 'NEW' %}
+                            new
+                        {% elif enquiry.status == 'RESPONDED' %}
+                            responded
+                        {% elif enquiry.status == 'CLOSED' %}
+                            closed
+                        {% endif %}">
+
+                        {{ enquiry.get_status_display }}
+
+                    </span>
+
+                </div>
+
+                <p class="sender">
+                    From:
+                    <strong>{{ enquiry.sender.username }}</strong>
+                </p>
+
+                <div class="message">{{ enquiry.message }}</div>
+
+                <p class="date">
+                    Received {{ enquiry.created_at|date:"d M Y, H:i" }}
+                </p>
+
+                {% if enquiry.seller_reply %}
+
+                    <div class="seller-reply">
+                        <strong>Your response:</strong>
+
+                        {{ enquiry.seller_reply }}
+                    </div>
+
+                {% endif %}
+
+                {% if enquiry.status != 'CLOSED' %}
+
+                    <div class="reply-box">
+
+                        <h3>
+                            {% if enquiry.seller_reply %}
+                                Update your response
+                            {% else %}
+                                Reply to customer
+                            {% endif %}
+                        </h3>
+
+                        <form method="POST"
+                              action="{% url 'enquiries:reply_enquiry' enquiry.id %}">
+
+                            {% csrf_token %}
+
+                            <textarea
+                                name="seller_reply"
+                                aria-label="Your response"
+                                placeholder="Write your response to the customer..."
+                                required
+                            >{{ enquiry.seller_reply }}</textarea>
+
+                            <div class="actions">
+
+                                <button type="submit" class="reply-btn">
+
+                                    {% if enquiry.seller_reply %}
+                                        Update Response
+                                    {% else %}
+                                        Send Response →
+                                    {% endif %}
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <form method="POST"
+                              action="{% url 'enquiries:close_enquiry' enquiry.id %}"
+                              class="actions"
+                              onsubmit="return confirm('Are you sure you want to close this enquiry?');">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="close-btn">
+                                Close Enquiry
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% else %}
+
+                    <p class="date">
+                        This enquiry has been closed.
+                    </p>
+
+                {% endif %}
+
+            </article>
+
+        {% endfor %}
+
+    {% else %}
+
+        <section class="empty">
+
+            <div class="empty-icon">📩</div>
+
+            <h2>No enquiries yet</h2>
+
+            <p>
+                When customers contact you about your listings,
+                their messages will appear here.
+            </p>
+
+            <a href="{% url 'marketplace:seller_dashboard' %}">
+                Go to Seller Dashboard
+            </a>
+
+        </section>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    © {% now "Y" %} CampusLink.
+    Connecting students and opportunities.
+</footer>
+
+</body>
+</html>

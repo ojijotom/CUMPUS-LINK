@@ -1,0 +1,388 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Seller | CampusLink</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f7fa;
+            color: #102b46;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: #102b46;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #12a875;
+        }
+
+        .home-link {
+            text-decoration: none;
+            color: #102b46;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 760px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #087d59;
+            font-weight: 700;
+            text-decoration: none;
+            margin-bottom: 24px;
+        }
+
+        /* Enquiry Card */
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e4eaf0;
+            border-radius: 22px;
+            padding: 38px;
+            box-shadow: 0 12px 35px rgba(16,43,70,.07);
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8f7f0;
+            color: #07845b;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 26px;
+        }
+
+        /* Listing Information */
+
+        .listing {
+            background: #f0f9f5;
+            border: 1px solid #ccebdd;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+
+        .listing-label {
+            color: #087d59;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .listing-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        .listing-price {
+            color: #07845b;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        /* Form */
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 160px;
+            padding: 16px;
+            border: 1px solid #d5dee7;
+            border-radius: 12px;
+            background: #fbfcfd;
+            color: #102b46;
+            font: inherit;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            transition: .2s ease;
+        }
+
+        textarea:focus {
+            background: #ffffff;
+            border-color: #12a875;
+            box-shadow: 0 0 0 4px rgba(18,168,117,.12);
+        }
+
+        .help {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 9px;
+        }
+
+        .errorlist {
+            color: #c0392b;
+            margin: 8px 0;
+            padding-left: 20px;
+            font-size: 14px;
+        }
+
+        /* Buttons */
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 24px;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: #12a875;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .submit-btn:hover {
+            background: #07845b;
+            transform: translateY(-2px);
+        }
+
+        .cancel {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .cancel:hover {
+            color: #102b46;
+        }
+
+        /* Safety Notice */
+
+        .notice {
+            margin-top: 22px;
+            padding: 15px 18px;
+            background: #edf3fa;
+            border-radius: 12px;
+            color: #526579;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .card {
+                padding: 25px 20px;
+                border-radius: 16px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .listing-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{% url 'marketplace:home' %}" class="logo">
+        Campus<span>Link</span>
+    </a>
+
+    <a href="{% url 'marketplace:home' %}" class="home-link">
+        Marketplace
+    </a>
+
+</header>
+
+<main class="container">
+
+    <a href="{% url 'marketplace:listing_detail' listing.slug %}"
+       class="back">
+        ← Back to listing
+    </a>
+
+    <section class="card">
+
+        <div class="icon-box">
+
+            <svg width="28" height="28"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
+                         9 9 0 0 1-4-.9L3 21l1.9-5.5
+                         a9 9 0 0 1-.9-4
+                         8.5 8.5 0 0 1 17 0z"/>
+
+            </svg>
+
+        </div>
+
+        <h1>Contact the seller</h1>
+
+        <p class="intro">
+            Interested in this listing? Send a message to the
+            seller and receive a response through CampusLink.
+        </p>
+
+        <div class="listing">
+
+            <div class="listing-label">
+                Enquiry about
+            </div>
+
+            <div class="listing-title">
+                {{ listing.title }}
+            </div>
+
+            <div class="listing-price">
+
+                {% if listing.price != None %}
+                    KSh {{ listing.price|floatformat:2 }}
+                {% else %}
+                    Contact seller for price
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label for="{{ form.message.id_for_label }}">
+                Your message
+            </label>
+
+            {{ form.message }}
+
+            {% if form.message.errors %}
+                {{ form.message.errors }}
+            {% endif %}
+
+            <p class="help">
+                Introduce yourself and explain what you would
+                like to know about this listing.
+            </p>
+
+            <button type="submit" class="submit-btn">
+                Send Enquiry →
+            </button>
+
+        </form>
+
+        <a href="{% url 'marketplace:listing_detail' listing.slug %}"
+           class="cancel">
+            Cancel
+        </a>
+
+    </section>
+
+    <div class="notice">
+        <strong>Stay safe on CampusLink.</strong>
+        Avoid sharing sensitive personal information or making
+        payments before verifying the seller and the listing.
+    </div>
+
+</main>
+
+<footer>
+    © {% now "Y" %} CampusLink.
+    Connecting students and opportunities.
+</footer>
+
+</body>
+</html>

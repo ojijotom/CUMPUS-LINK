@@ -414,64 +414,27 @@
                 <p class="seller-note">
                     CampusLink seller
                 </p>
-
-                {% if listing.vendor.email %}
-                    <a
-                        href="mailto:{{ listing.vendor.email }}?subject=Enquiry about {{ listing.title|urlencode }}"
-                        class="contact-btn"
-                    >
-                        Contact seller
-                    </a>
-                {% else %}
-                    <p class="seller-note">
-                        Seller contact details are not available yet.
-                    </p>
-                {% endif %}
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <section class="related">
-
-        <h2>You may also like</h2>
-
-        {% if related_listings %}
-            <div class="related-grid">
-
-                {% for item in related_listings %}
-
-                    <a
-                        href="{% url 'marketplace:listing_detail' item.slug %}"
-                        class="related-card"
-                    >
-
-                        {% if item.image %}
-                            <img src="{{ item.image.url }}" alt="{{ item.title }}">
-                        {% else %}
-                            <div class="image-placeholder" style="height:150px;font-size:45px;">📦</div>
-                        {% endif %}
-
-                        <h3>{{ item.title }}</h3>
-
-                        {% if item.price != None %}
-                            <p>KSh {{ item.price|floatformat:2 }}</p>
-                        {% else %}
-                            <p>Contact seller</p>
-                        {% endif %}
-
-                    </a>
-
-                {% endfor %}
-
-            </div>
-        {% else %}
-            <p class="empty-related">
-                No related listings available yet.
-            </p>
+           {% if user.is_authenticated %}
+              {% if listing.vendor != user %}
+          <a
+            href="{% url 'enquiries:send_enquiry' listing.slug %}"
+            class="contact-btn"
+        >
+            Contact seller →
+           </a>
+         {% else %}
+        <p class="seller-note">
+            This is your listing.
+        </p>
         {% endif %}
+      {% else %}
+    <a
+        href="{% url 'enquiries:send_enquiry' listing.slug %}"
+        class="contact-btn"
+    >
+        Sign in to contact seller →
+    </a>
+  {% endif %}
 
     </section>
 

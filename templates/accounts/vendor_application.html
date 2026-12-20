@@ -1,0 +1,440 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Vendor | CampusLink</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #10243a;
+            --navy-light: #183650;
+            --green: #07966b;
+            --green-dark: #057653;
+            --background: #f4f7f9;
+            --text: #263747;
+            --muted: #718096;
+            --border: #e1e8ee;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        nav {
+            height: 76px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+        }
+
+        .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--green);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--navy);
+            font-size: clamp(27px, 5vw, 38px);
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 580px;
+            margin: auto;
+        }
+
+        .application-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 36px;
+            box-shadow: 0 12px 35px rgba(16, 36, 58, 0.06);
+        }
+
+        .card-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--navy);
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .card-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 27px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 15px;
+            border-radius: 9px;
+            background: #e8f7f0;
+            color: #08734f;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: #fff;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(7, 150, 107, .10);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .help-text {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .field-error {
+            color: #c0392b;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: var(--green);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .submit-button:hover {
+            background: var(--green-dark);
+            transform: translateY(-1px);
+        }
+
+        .notice {
+            margin-top: 22px;
+            padding: 16px;
+            background: #f0f6fb;
+            border: 1px solid #dce9f3;
+            border-radius: 10px;
+            color: #52697d;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .status-card {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .status-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #fff5df;
+            color: #b7791f;
+            font-size: 28px;
+        }
+
+        .status-label {
+            display: inline-block;
+            margin: 15px 0;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: #fff5df;
+            color: #9a6700;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .application-details {
+            text-align: left;
+            background: #f7f9fb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: var(--green-dark);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 0 5%;
+            }
+
+            main {
+                margin: 35px auto;
+            }
+
+            .application-card {
+                padding: 24px 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="{% url 'marketplace:home' %}" class="brand">
+        Campus<span>Link</span>
+    </a>
+
+    <a href="{% url 'marketplace:home' %}" class="nav-link">
+        Back to Marketplace
+    </a>
+</nav>
+
+<main>
+
+    <section class="intro">
+        <div class="eyebrow">CampusLink Seller Programme</div>
+        <h1>Become a CampusLink Vendor</h1>
+        <p>
+            Join the CampusLink community and reach students and customers
+            with your products or services.
+        </p>
+    </section>
+
+    <section class="application-card">
+
+        {% if application %}
+
+            <div class="status-card">
+                <div class="status-icon">⌛</div>
+
+                <h2 class="card-heading">Application Under Review</h2>
+
+                <span class="status-label">PENDING APPROVAL</span>
+
+                <p class="card-description">
+                    Your application has been received. Our administration
+                    team will review it before granting seller access.
+                </p>
+
+                <div class="application-details">
+                    <p>
+                        <strong>Application type:</strong>
+                        {{ application.get_application_type_display }}
+                    </p>
+
+                    {% if application.organization_name %}
+                    <p>
+                        <strong>Organization:</strong>
+                        {{ application.organization_name }}
+                    </p>
+                    {% endif %}
+
+                    <p>
+                        <strong>Submitted:</strong>
+                        {{ application.submitted_at|date:"d M Y, H:i" }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ application.get_status_display }}
+                    </p>
+                </div>
+
+                <a href="{% url 'marketplace:home' %}" class="back-link">
+                    Return to Marketplace
+                </a>
+            </div>
+
+        {% else %}
+
+            <h2 class="card-heading">Vendor Application Form</h2>
+
+            <p class="card-description">
+                Complete the information below. Your account will remain
+                a customer account until your application is approved.
+            </p>
+
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="{{ form.application_type.id_for_label }}">
+                        Vendor category
+                    </label>
+
+                    {{ form.application_type }}
+
+                    {% for error in form.application_type.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.organization_name.id_for_label }}">
+                        Business or organization name
+                    </label>
+
+                    {{ form.organization_name }}
+
+                    <div class="help-text">
+                        Required for Business Vendors. Student Vendors may
+                        leave this blank.
+                    </div>
+
+                    {% for error in form.organization_name.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.description.id_for_label }}">
+                        Tell us about your products or services
+                    </label>
+
+                    {{ form.description }}
+
+                    {% for error in form.description.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="field-error">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="submit-button">
+                    Submit Vendor Application
+                </button>
+            </form>
+
+            <div class="notice">
+                <strong>Important:</strong> Submitting this application
+                does not automatically make you a vendor. Your application
+                must first be reviewed and approved by CampusLink
+                administration.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    © {% now "Y" %} CampusLink. Connecting campus opportunities.
+</footer>
+
+</body>
+</html>
