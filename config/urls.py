@@ -1,3 +1,4 @@
+
 from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
@@ -5,9 +6,12 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+
     path("accounts/", include("apps.accounts.urls")),
     path("enquiries/", include("apps.enquiries.urls")),
     path("notifications/", include("apps.notifications.urls")),
+    path("services/", include("apps.services.urls")),
+
     path("", include("apps.marketplace.urls")),
 ]
 
